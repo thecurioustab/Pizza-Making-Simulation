@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pizza Post</title>
+  <meta name="description" content="Make a pizza in a vintage kitchen, pick every topping from the bowls on the counter, box it up and send it to a friend.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23e09f3e' stroke='%232a1f17' stroke-width='6'/><circle cx='50' cy='50' r='32' fill='%239e2a2b'/><circle cx='38' cy='42' r='7' fill='%23fff3b0'/><circle cx='60' cy='60' r='7' fill='%23fff3b0'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg id="sprites" class="sprites" aria-hidden="true" focusable="false"></svg>
+
+  <div class="trim" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand pp-display" href="./">Pizza Post</a>
+    <p class="tagline">Make a pizza in our kitchen, box it up, send it to a friend.</p>
+    <button class="pp-btn pp-btn--ghost pp-btn--sm theme-btn" id="themeBtn" type="button" aria-pressed="false">Night kitchen</button>
+  </header>
+
+  <div class="room">
+    <main class="kitchen" id="kitchen">
+
+      <!-- Upper cupboards and open shelves -->
+      <section class="uppers">
+        <div class="door door--left" aria-hidden="true"></div>
+        <div class="shelf-unit">
+          <h2 class="shelf-sign"><span>Sauces</span> <em>pick one</em></h2>
+          <div class="shelf" id="sauceShelf" role="group" aria-label="Sauces"></div>
+        </div>
+        <div class="window" aria-hidden="true">
+          <div class="valance"></div>
+          <div class="panes"><span class="sun"></span></div>
+          <div class="sill"><span class="pot"></span></div>
+        </div>
+        <div class="shelf-unit">
+          <h2 class="shelf-sign"><span>Cheese</span> <em>pick any</em></h2>
+          <div class="shelf shelf--board" id="cheeseShelf" role="group" aria-label="Cheese"></div>
+        </div>
+        <div class="door door--right" aria-hidden="true"></div>
+      </section>
+
+      <!-- Tiled wall and the counter -->
+      <section class="splash">
+        <div class="rail" aria-hidden="true">
+          <span class="u u-whisk"></span><span class="u u-spoon"></span><span class="u u-ladle"></span><span class="u u-cutter"></span>
+        </div>
+
+        <div class="chalkboard">
+          <h2 class="chalk-title">Dough</h2>
+          <div class="chalk-list" id="doughList" role="radiogroup" aria-label="Dough"></div>
+        </div>
+
+        <div class="recipe" id="recipe">
+          <span class="pin" aria-hidden="true"></span>
+          <p class="recipe-no">Order #<span id="orderNo">0000</span></p>
+          <h1 class="pp-display recipe-name" id="capName">Your pizza</h1>
+          <ul class="recipe-list" id="recipeList"></ul>
+          <p class="recipe-hint">Tap a bowl to scatter a handful, or drag from a bowl onto the pizza. Tap a piece on the pizza to turn it or take it off.</p>
+          <div class="recipe-tools">
+            <button class="pp-btn pp-btn--secondary pp-btn--sm" id="surpriseBtn" type="button">Surprise me</button>
+            <button class="pp-btn pp-btn--secondary pp-btn--sm" id="shuffleBtn" type="button">Shuffle</button>
+            <button class="pp-btn pp-btn--ghost pp-btn--sm" id="clearBtn" type="button">Clear</button>
+          </div>
+          <button class="pp-btn pp-btn--primary box-btn" id="boxBtn" type="button">Box it up</button>
+        </div>
+
+        <div class="tray tray--left" id="trayLeft" role="group" aria-label="Toppings"></div>
+
+        <div class="peel-wrap" aria-label="Your pizza">
+          <div class="stage" id="stage">
+            <div class="scene">
+              <div class="board" aria-hidden="true"></div>
+              <div class="box" aria-hidden="true">
+                <div class="face floor"></div>
+                <div class="face wall-face w-back"></div>
+                <div class="face wall-face w-front"></div>
+                <div class="face wall-face w-left"></div>
+                <div class="face wall-face w-right"></div>
+              </div>
+              <div class="pizza" id="pizza">
+                <svg id="pizzaSvg" viewBox="0 0 400 400" role="img" aria-label="Your pizza"></svg>
+                <div class="pieces" id="pieces"></div>
+              </div>
+              <div class="lid" aria-hidden="true">
+                <div class="face lid-out">
+                  <div class="lid-band"></div>
+                  <div class="lid-emblem">
+                    <span class="lid-sticker" id="lidSticker"></span>
+                    <span class="lid-text pp-display" id="lidText">Made with love</span>
+                  </div>
+                  <div class="lid-band"></div>
+                </div>
+                <div class="face lid-in"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tray tray--right" id="trayRight" role="group" aria-label="More toppings"></div>
+      </section>
+
+      <div class="countertop" aria-hidden="true"></div>
+
+      <!-- Lower cupboards and the oven -->
+      <section class="lowers" aria-hidden="true">
+        <div class="lower-cab"><span class="drawer"></span><span class="lower-door"></span><span class="lower-door"></span></div>
+        <div class="oven">
+          <div class="oven-top"><span class="knob"></span><span class="knob"></span><span class="clock"></span><span class="knob"></span><span class="knob"></span></div>
+          <div class="oven-door"><span class="oven-handle"></span><span class="towel"></span><span class="oven-window"></span></div>
+        </div>
+        <div class="lower-cab"><span class="drawer"></span><span class="lower-door"></span><span class="lower-door"></span></div>
+      </section>
+    </main>
+
+    <!-- Packing table: box and send -->
+    <aside class="packer pp-cupboard" id="packer" hidden aria-label="Packing table">
+      <div class="pack-step" data-pack="box">
+        <p class="eyebrow">Packing table</p>
+        <h2 class="pp-display pack-title" tabindex="-1">Box it up</h2>
+        <p class="hint">Pick the box and write on the lid, under our vintage sticker.</p>
+        <div class="fields">
+          <div class="pp-field">
+            <label class="pp-field__label" for="fName">Name your pizza</label>
+            <input class="pp-field__control" id="fName" maxlength="32" autocomplete="off">
+          </div>
+          <div class="pp-field">
+            <span class="pp-field__label" id="boxLbl">Box colour</span>
+            <div class="swatches" id="optBox" role="group" aria-labelledby="boxLbl"></div>
+          </div>
+          <div class="pp-field">
+            <label class="pp-field__label" for="fLid">Written on the lid</label>
+            <input class="pp-field__control" id="fLid" maxlength="22" placeholder="For Maya" autocomplete="off">
+          </div>
+        </div>
+        <div id="boxTicket"></div>
+        <div class="pack-nav">
+          <button class="pp-btn pp-btn--ghost" id="backKitchen" type="button">Back to the kitchen</button>
+          <button class="pp-btn pp-btn--primary" id="closeBoxBtn" type="button">Close the box</button>
+        </div>
+      </div>
+
+      <div class="pack-step" data-pack="send" hidden>
+        <p class="eyebrow">Packing table</p>
+        <h2 class="pp-display pack-title" tabindex="-1">Send it</h2>
+        <p class="hint">The box is closed. Add a note and pick how to send it.</p>
+        <div class="fields">
+          <div class="grid2">
+            <div class="pp-field">
+              <label class="pp-field__label" for="fTo">To</label>
+              <input class="pp-field__control" id="fTo" maxlength="30" placeholder="Friend's name" autocomplete="off">
+            </div>
+            <div class="pp-field">
+              <label class="pp-field__label" for="fFrom">From</label>
+              <input class="pp-field__control" id="fFrom" maxlength="30" placeholder="Your name" autocomplete="off">
+            </div>
+          </div>
+          <div class="pp-field">
+            <div class="pp-field__top">
+              <label class="pp-field__label" for="fMsg">Note inside the box</label>
+              <span class="pp-field__count" id="msgCount">0/240</span>
+            </div>
+            <textarea class="pp-field__control" id="fMsg" maxlength="240" rows="3" placeholder="Saved you the biggest slice."></textarea>
+          </div>
+          <div class="pp-field" id="emailField">
+            <label class="pp-field__label" for="fEmail">Friend's email <span class="pp-field__optional">(optional)</span></label>
+            <input class="pp-field__control" id="fEmail" type="email" placeholder="friend@example.com" autocomplete="off" aria-describedby="emailHint">
+            <span class="pp-field__hint" id="emailHint">Opens your own email app with the message written for you.</span>
+          </div>
+        </div>
+        <div class="share">
+          <button class="pp-btn pp-btn--primary" id="emailBtn" type="button">Send by email</button>
+          <button class="pp-btn pp-btn--secondary" id="waBtn" type="button">Send on WhatsApp</button>
+          <button class="pp-btn pp-btn--secondary" id="shareBtn" type="button" hidden>Share…</button>
+        </div>
+        <div class="linkbox">
+          <label class="sr-only" for="giftLink">Gift link</label>
+          <input class="pp-field__control" id="giftLink" readonly>
+          <button class="pp-btn pp-btn--secondary pp-btn--sm" id="copyBtn" type="button">Copy link</button>
+        </div>
+        <p class="fine" id="linkNote">The whole pizza travels inside the link. No sign-up, nothing stored on a server.</p>
+        <div class="pack-nav">
+          <button class="pp-btn pp-btn--ghost" id="reopenBtn" type="button">Open the box again</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- What the friend sees -->
+    <aside class="packer pp-cupboard gift" id="giftPanel" hidden aria-live="polite">
+      <p class="eyebrow">Special delivery</p>
+      <h2 class="pp-display gift-title" id="giftTitle">Someone sent you a pizza!</h2>
+      <p class="hint" id="giftSub">It's still warm. Go on, open it.</p>
+      <button class="pp-btn pp-btn--primary pp-btn--lg" id="openBtn" type="button">Open the box</button>
+      <div class="giftcard" id="giftCard" hidden>
+        <p class="note" id="giftMsg"></p>
+        <div id="giftTicket"></div>
+        <button class="pp-btn pp-btn--primary" id="bakeBack" type="button">Bake one back</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
